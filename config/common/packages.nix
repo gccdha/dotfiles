@@ -97,6 +97,8 @@
     pkgs.framework-tool         #allows low level control and analysis of system info (fan speed for example)
     pkgs.units                  #gnu units for unit based calculations
     pkgs.uiua                   #stack based programming language
+    pkgs.fd                     #faster find command with better syntax
+    pkgs.ripgrep                #faster grep with better defaults
     # pkgs.atuin                  #shell history search
     # pkgs.wgcf                   #wireguard cloudflare warp client
     #-----Misc-----

@@ -149,7 +149,7 @@
     
       # MISC
       misc = {
-        disable_splash_rendering = false;
+        disable_splash_rendering = true;
         force_default_wallpaper = 0;
         animate_manual_resizes = false;
         animate_mouse_windowdragging = false;
@@ -193,6 +193,20 @@
       }
     ];
 
+
+
+    # ANIMATIONS
+    animation = [
+      {
+        leaf = "specialWorkspace";
+        enabled = true;
+        speed = 3;
+        bezier = "default";
+        style = "slidevert";
+      }
+    ];
+
+
     #===========KEYBINDS=AND=INPUT============
     #flags:
     #  lockscreen: works on lockscreen
@@ -202,8 +216,6 @@
     mod._var = "SUPER";
 
     bind = [
-      "$mod, F, exec, firefox"
-
       { _args = [
         (lib.generators.mkLuaInline "mod .. \"+ return\"")
         (lib.generators.mkLuaInline "hl.dsp.exec_cmd(terminal)")
@@ -321,6 +333,10 @@
         (lib.generators.mkLuaInline "mod ..\"+ 0\"")
         (lib.generators.mkLuaInline "hl.dsp.focus({workspace = \"10\"})")
       ];}
+      { _args = [
+        (lib.generators.mkLuaInline "mod ..\"+ GRAVE\"")
+        (lib.generators.mkLuaInline "hl.dsp.workspace.toggle_special(\"special\")")
+      ];} # special workspace
      
       # INTER WORKSPACE WINDOW MOVEMENT
  
@@ -364,6 +380,10 @@
         (lib.generators.mkLuaInline "mod ..\"+ SHIFT + 0\"")
         (lib.generators.mkLuaInline "hl.dsp.window.move({workspace = \"10\"})")
       ];}
+      { _args = [
+        (lib.generators.mkLuaInline "mod ..\"+ SHIFT + GRAVE\"")
+        (lib.generators.mkLuaInline "hl.dsp.window.move({workspace = \"special:special\"})")
+      ];} # special workspace
 
       # SCREENSHOTS
 

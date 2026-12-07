@@ -1,4 +1,4 @@
-{config, pkgs, ...}:{
+{ pkgs, ...}:{
 
   # Open ports
   networking.firewall.allowedTCPPorts = [7000 7001 7100];
@@ -9,12 +9,12 @@
     enable = true;
     nssmdns4 = true; #printing
     openFirewall = true; #make sure they are open
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
-      userServices = true;
-      domain = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-adresses = true;
+      publish-workstation = true;
+      disable-user-services-publishing = false;
+      publish-domain = true;
     };
   };
 
