@@ -21,6 +21,7 @@
     nerd-fonts.monaspace
     font-awesome
     maple-mono.NF
+    et-book
   ];
 
   environment.systemPackages = [
