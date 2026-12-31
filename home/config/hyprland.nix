@@ -1,6 +1,7 @@
 { lib, ... }: {
   services.hyprpaper.enable = true;
   services.hyprpaper.settings = {
+    splash = false;
     wallpaper = [
     {
       monitor = "eDP-1";
@@ -13,6 +14,7 @@
       path = "/home/realram/Pictures/Wallpaper/willow_sunset.jpg";
     }
     ];
+
   };
   services.gammastep = {
     enable = true;

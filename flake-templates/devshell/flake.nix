@@ -13,10 +13,10 @@
           hello
         ];
         
-        #uncomment this and fill with your shell hook
-        # shellHook = ''
-        #   exec zsh
-        # '';
+        shellHook = ''
+          export SHELL=zsh
+          exec zsh
+        '';
       };
     }) nixpkgs.legacyPackages;
   };
